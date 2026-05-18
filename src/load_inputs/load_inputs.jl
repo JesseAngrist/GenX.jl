@@ -66,6 +66,10 @@ function load_inputs(setup::Dict, path::AbstractString)
         load_co2_cap!(setup, policies_path, inputs)
     end
 
+    if setup["ITLs"] >= 1 && inputs["L"] > 0 && setup["DC_OPF"] == 0
+        load_itl_data!(setup, system_path, inputs)
+    end
+
     if !isempty(inputs["VRE_STOR"])
         load_vre_stor_variability!(setup, path, inputs)
     end

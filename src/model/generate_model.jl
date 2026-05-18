@@ -152,6 +152,10 @@ function generate_model(setup::Dict, inputs::Dict, OPTIMIZER::MOI.OptimizerWithA
         dcopf_transmission!(EP, inputs, setup)
     end
 
+    if Z > 1 && setup["DC_OPF"] == 0 && setup["ITLs"] >= 1
+        itl_constraints!(EP, inputs, setup)
+    end
+
     # Technologies
     # Model constraints, variables, expression related to dispatchable renewable resources
 

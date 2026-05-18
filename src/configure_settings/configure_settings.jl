@@ -38,7 +38,9 @@ function default_settings()
         "ResourcePoliciesFolder" => "policy_assignments",
         "SystemFolder" => "system",
         "PoliciesFolder" => "policies",
-        "ObjScale" => 1)
+        "ObjScale" => 1,
+        "ITLs" => 0,         # 0=off, 1=single-interface ITLs, 2=+joint ITL cuts (transport model only)
+        "JointITLCuts" => 4) # max greedy polygon cuts per joint interface pair
 end
 
 @doc raw"""
